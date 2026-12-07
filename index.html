@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HakoBot</title>
+    <meta
+      name="description"
+      content="HakoBot：面向 Amazon 跨境电商的个人 Windows 桌面工作台。A personal Windows desktop workbench for Amazon sellers."
+    />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <style>
+      :root {
+        --bg: #f7f8fb;
+        --surface: #ffffff;
+        --text: #171a2e;
+        --muted: #5b6078;
+        --border: #e3e5ee;
+        --brand: #222452;
+        --accent: #1fae93;
+        --accent-soft: #e3f8f3;
+        --code-bg: #f0f2f7;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0f1020;
+          --surface: #171932;
+          --text: #eceef7;
+          --muted: #a3a8c3;
+          --border: #2a2d4d;
+          --brand: #c9cbf0;
+          --accent: #50dec1;
+          --accent-soft: #15342f;
+          --code-bg: #1e2140;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font:
+          16px/1.65 system-ui,
+          -apple-system,
+          'Segoe UI',
+          'Microsoft YaHei',
+          'PingFang SC',
+          sans-serif;
+      }
+      .wrap {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 0 16px;
+      }
+      header.top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px 0;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 700;
+        font-size: 18px;
+        color: var(--brand);
+      }
+      .brand img {
+        width: 28px;
+        height: 28px;
+      }
+      .lang button {
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--muted);
+        padding: 4px 10px;
+        font: inherit;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      .lang button:first-child {
+        border-radius: 6px 0 0 6px;
+      }
+      .lang button:last-child {
+        border-radius: 0 6px 6px 0;
+        border-left: 0;
+      }
+      .lang button[aria-pressed='true'] {
+        color: var(--text);
+        font-weight: 600;
+      }
+      .hero {
+        text-align: center;
+        padding: 48px 0 40px;
+      }
+      .hero img {
+        width: 88px;
+        height: 88px;
+      }
+      h1 {
+        font-size: clamp(32px, 6vw, 48px);
+        line-height: 1.15;
+        margin: 16px 0 12px;
+        letter-spacing: -0.02em;
+      }
+      .hero p {
+        color: var(--muted);
+        font-size: 18px;
+        max-width: 640px;
+        margin: 0 auto;
+      }
+      .cta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        justify-content: center;
+        margin-top: 28px;
+      }
+      .btn {
+        display: inline-block;
+        padding: 12px 22px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .btn.primary {
+        background: var(--accent);
+        color: #06231d;
+      }
+      .btn.secondary {
+        border: 1px solid var(--border);
+        color: var(--text);
+        background: var(--surface);
+      }
+      .meta {
+        margin-top: 14px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      section {
+        padding: 32px 0;
+      }
+      h2 {
+        font-size: 24px;
+        margin: 0 0 16px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 14px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 18px 20px;
+      }
+      .card h3 {
+        margin: 0 0 6px;
+        font-size: 16px;
+      }
+      .card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .tag {
+        display: inline-block;
+        margin-left: 6px;
+        padding: 0 8px;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-size: 12px;
+        font-weight: 600;
+        vertical-align: middle;
+      }
+      ol {
+        padding-left: 20px;
+      }
+      ol li {
+        margin-bottom: 10px;
+      }
+      code,
+      pre {
+        font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+        font-size: 13px;
+      }
+      code {
+        background: var(--code-bg);
+        padding: 1px 6px;
+        border-radius: 5px;
+      }
+      pre {
+        background: var(--code-bg);
+        padding: 12px 14px;
+        border-radius: 8px;
+        overflow-x: auto;
+        margin: 8px 0 0;
+      }
+      .note {
+        color: var(--muted);
+        font-size: 14px;
+      }
+      footer {
+        border-top: 1px solid var(--border);
+        padding: 24px 0 40px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      footer a,
+      .note a {
+        color: inherit;
+      }
+      [data-lang='en'] .zh,
+      [data-lang='zh'] .en {
+        display: none;
+      }
+    </style>
+  </head>
+  <body data-lang="zh">
+    <div class="wrap">
+      <header class="top">
+        <div class="brand"><img src="icon.svg" alt="" />HakoBot</div>
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" data-set-lang="zh" aria-pressed="true">中文</button>
+          <button type="button" data-set-lang="en" aria-pressed="false">English</button>
+        </div>
+      </header>
+
+      <div class="hero">
+        <img src="icon.svg" alt="HakoBot" />
+        <h1>HakoBot</h1>
+        <p class="zh">面向 Amazon 跨境电商的个人 Windows 桌面工作台：本地运行的代理工具、终端、工作区与机器人，加上店铺、商品、报表和上新业务。</p>
+        <p class="en">A personal Windows desktop workbench for Amazon cross-border sellers: agent tools, terminals, workspaces and bots running on your own computer, plus store, product, report and listing workflows.</p>
+        <div class="cta">
+          <a class="btn primary" href="https://github.com/CaptainTian888/HakoBot-releases/releases/latest/download/hakobot-windows-setup.exe">
+            <span class="zh">下载 Windows 版</span><span class="en">Download for Windows</span>
+          </a>
+          <a class="btn secondary" href="https://github.com/CaptainTian888/HakoBot-releases/releases">
+            <span class="zh">所有版本</span><span class="en">All releases</span>
+          </a>
+        </div>
+        <div class="meta">
+          <span class="zh">版本 0.1.0 · Windows 10/11 x64 · 按用户安装，不需要管理员</span>
+          <span class="en">Version 0.1.0 · Windows 10/11 x64 · per-user install, no administrator needed</span>
+        </div>
+      </div>
+
+      <section>
+        <h2><span class="zh">能做什么</span><span class="en">What it does</span></h2>
+        <div class="grid">
+          <div class="card">
+            <h3><span class="zh">代理与终端</span><span class="en">Agents and terminals</span></h3>
+            <p class="zh">在聊天界面或命令行里运行 Claude Code、Codex 等代理，多个工作区并行。</p>
+            <p class="en">Run Claude Code, Codex and other agents in a chat UI or the CLI, across parallel workspaces.</p>
+          </div>
+          <div class="card">
+            <h3><span class="zh">机器人与本机触发</span><span class="en">Bots and local triggers</span></h3>
+            <p class="zh">Webhook、GitHub、Linear、Slack、Discord 事件在本机直连触发机器人，不经过云服务。</p>
+            <p class="en">Webhook, GitHub, Linear, Slack and Discord events trigger bots directly on your computer, with no cloud in between.</p>
+          </div>
+          <div class="card">
+            <h3><span class="zh">浏览器、插件与设备</span><span class="en">Browser, plugins, devices</span></h3>
+            <p class="zh">内置浏览器、插件市场、电脑操控和手机模拟器。</p>
+            <p class="en">Built-in browser, plugin marketplace, computer use and phone emulator.</p>
+          </div>
+          <div class="card">
+            <h3><span class="zh">只在本机</span><span class="en">Stays on your computer</span></h3>
+            <p class="zh">应用没有账号，个人资料和令牌只保存在本机，令牌用系统安全存储加密。</p>
+            <p class="en">No app account. Your profile and tokens stay on this computer, with tokens encrypted by the system's secure storage.</p>
+          </div>
+          <div class="card">
+            <h3><span class="zh">Amazon 业务</span><span class="en">Amazon workflows</span><span class="tag"><span class="zh">迁入中</span><span class="en">Coming</span></span></h3>
+            <p class="zh">店铺授权、商品库、报表；商品上新、规则体检、审批与导出；代理起草、人审核。</p>
+            <p class="en">Store authorization, product catalog, reports; listing creation, rule checks, approvals and export. Agents draft, people approve.</p>
+          </div>
+          <div class="card">
+            <h3><span class="zh">中文优先</span><span class="en">Chinese first</span></h3>
+            <p class="zh">默认简体中文，可在设置里切换英文；应用内检查并安装更新。</p>
+            <p class="en">Simplified Chinese by default, switchable to English; checks for and installs updates in the app.</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2><span class="zh">安装</span><span class="en">Install</span></h2>
+        <ol>
+          <li>
+            <span class="zh">下载 <code>hakobot-windows-setup.exe</code>，核对 SHA-256：</span>
+            <span class="en">Download <code>hakobot-windows-setup.exe</code> and check its SHA-256:</span>
+            <pre>certutil -hashfile hakobot-windows-setup.exe SHA256
+9b1c24b8e38d2ca0fcc76effc5538ec0732f12123fe028ebb09f6acdbe7d75a9</pre>
+          </li>
+          <li>
+            <span class="zh">运行安装器。安装包目前未签名，如果 Windows SmartScreen 拦截，点“更多信息”后选“仍要运行”。</span>
+            <span class="en">Run the installer. It is currently unsigned; if Windows SmartScreen blocks it, choose “More info”, then “Run anyway”.</span>
+          </li>
+          <li>
+            <span class="zh">从开始菜单打开 HakoBot。命令行可用 <code>hakobot</code>。</span>
+            <span class="en">Open HakoBot from the Start menu. The command line tool is <code>hakobot</code>.</span>
+          </li>
+        </ol>
+        <p class="note zh">安装在 <code>%LOCALAPPDATA%\Programs\hakobot</code>，数据在 <code>%APPDATA%\HakoBot</code>；卸载只删除这两处。</p>
+        <p class="note en">Installs to <code>%LOCALAPPDATA%\Programs\hakobot</code> with data in <code>%APPDATA%\HakoBot</code>; uninstalling removes only those.</p>
+      </section>
+
+      <footer>
+        <span class="zh">HakoBot 按 MIT 许可发布，安装包内附第三方许可清单，可在应用“关于”页查看。</span>
+        <span class="en">HakoBot is released under the MIT License; the installer ships third-party notices, viewable on the app's About page.</span>
+      </footer>
+    </div>
+    <script>
+      const buttons = document.querySelectorAll('[data-set-lang]')
+      function setLang(lang) {
+        document.body.dataset.lang = lang
+        document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en'
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.setLang === lang)))
+        try {
+          localStorage.setItem('hakobot-lang', lang)
+        } catch {}
+      }
+      buttons.forEach((b) => b.addEventListener('click', () => setLang(b.dataset.setLang)))
+      let saved = null
+      try {
+        saved = localStorage.getItem('hakobot-lang')
+      } catch {}
+      setLang(saved || (navigator.language.toLowerCase().startsWith('zh') ? 'zh' : 'en'))
+    </script>
+  </body>
+</html>
