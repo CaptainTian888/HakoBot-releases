@@ -3,62 +3,100 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>HakoBot</title>
+    <title>HakoBot · 亚马逊运营 AI 工作台</title>
     <meta
       name="description"
-      content="HakoBot：面向 Amazon 跨境电商的个人 Windows 桌面工作台。A personal Windows desktop workbench for Amazon sellers."
+      content="HakoBot 是面向 Amazon 跨境卖家的 Windows 桌面 AI 工作台：店铺、商品、报表、上新与审批，加上 Bot、多 Bot 群组、自动化和本机事件触发。AI 起草，人来拍板。"
     />
+    <meta property="og:title" content="HakoBot · 亚马逊运营 AI 工作台" />
+    <meta property="og:description" content="AI 起草，人来拍板。店铺、商品、报表、上新与审批，一个桌面应用搞定。" />
+    <meta property="og:image" content="https://hako.bot/screenshots/bot-templates.png" />
     <link rel="icon" href="icon.svg" type="image/svg+xml" />
     <style>
       :root {
         --bg: #f7f8fb;
+        --bg-alt: #eef1f7;
         --surface: #ffffff;
         --text: #171a2e;
         --muted: #5b6078;
         --border: #e3e5ee;
         --brand: #222452;
-        --accent: #1fae93;
-        --accent-soft: #e3f8f3;
+        --accent: #1a9e86;
+        --accent-strong: #50dec1;
+        --accent-soft: #e2f7f2;
+        --warn-soft: #fff4e0;
+        --warn: #a5620a;
         --code-bg: #f0f2f7;
+        --shadow: 0 1px 2px rgb(23 26 46 / 6%), 0 8px 24px rgb(23 26 46 / 6%);
       }
       @media (prefers-color-scheme: dark) {
         :root {
           --bg: #0f1020;
-          --surface: #171932;
+          --bg-alt: #141632;
+          --surface: #191b36;
           --text: #eceef7;
           --muted: #a3a8c3;
           --border: #2a2d4d;
           --brand: #c9cbf0;
           --accent: #50dec1;
+          --accent-strong: #50dec1;
           --accent-soft: #15342f;
+          --warn-soft: #3a2b12;
+          --warn: #f2b25c;
           --code-bg: #1e2140;
+          --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 8px 24px rgb(0 0 0 / 25%);
         }
       }
       * {
         box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
       }
       body {
         margin: 0;
         background: var(--bg);
         color: var(--text);
         font:
-          16px/1.65 system-ui,
+          16px/1.7 system-ui,
           -apple-system,
           'Segoe UI',
           'Microsoft YaHei',
           'PingFang SC',
           sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      a {
+        color: inherit;
+      }
+      img {
+        max-width: 100%;
+        display: block;
       }
       .wrap {
-        max-width: 960px;
+        max-width: 1120px;
         margin: 0 auto;
         padding: 0 16px;
       }
-      header.top {
+      [data-lang='en'] .zh,
+      [data-lang='zh'] .en {
+        display: none !important;
+      }
+
+      /* Nav */
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: color-mix(in srgb, var(--bg) 85%, transparent);
+        backdrop-filter: saturate(160%) blur(12px);
+        border-bottom: 1px solid var(--border);
+      }
+      .nav .wrap {
         display: flex;
         align-items: center;
-        justify-content: space-between;
-        padding: 20px 0;
+        gap: 20px;
+        height: 60px;
       }
       .brand {
         display: flex;
@@ -67,10 +105,30 @@
         font-weight: 700;
         font-size: 18px;
         color: var(--brand);
+        text-decoration: none;
       }
       .brand img {
         width: 28px;
         height: 28px;
+      }
+      .nav-links {
+        display: flex;
+        gap: 18px;
+        margin-left: 12px;
+        font-size: 14px;
+      }
+      .nav-links a {
+        color: var(--muted);
+        text-decoration: none;
+      }
+      .nav-links a:hover {
+        color: var(--text);
+      }
+      .nav-right {
+        margin-left: auto;
+        display: flex;
+        align-items: center;
+        gap: 10px;
       }
       .lang button {
         border: 1px solid var(--border);
@@ -92,24 +150,77 @@
         color: var(--text);
         font-weight: 600;
       }
-      .hero {
-        text-align: center;
-        padding: 48px 0 40px;
+      @media (max-width: 860px) {
+        .nav-links {
+          display: none;
+        }
       }
-      .hero img {
-        width: 88px;
-        height: 88px;
+
+      /* Buttons */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 22px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 15px;
+        border: 1px solid transparent;
+      }
+      .btn.sm {
+        padding: 7px 14px;
+        font-size: 14px;
+      }
+      .btn.primary {
+        background: var(--accent-strong);
+        color: #06231d;
+      }
+      .btn.primary:hover {
+        filter: brightness(0.96);
+      }
+      .btn.secondary {
+        border-color: var(--border);
+        color: var(--text);
+        background: var(--surface);
+      }
+      @media (max-width: 560px) {
+        .nav .btn.sm {
+          display: none;
+        }
+      }
+
+      /* Hero */
+      .hero {
+        padding: 72px 0 56px;
+        text-align: center;
+      }
+      .hero .logo {
+        width: 84px;
+        height: 84px;
+        margin: 0 auto;
+      }
+      .eyebrow {
+        display: inline-block;
+        margin-top: 18px;
+        padding: 3px 12px;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-size: 13px;
+        font-weight: 600;
       }
       h1 {
-        font-size: clamp(32px, 6vw, 48px);
-        line-height: 1.15;
-        margin: 16px 0 12px;
+        font-size: clamp(34px, 6vw, 56px);
+        line-height: 1.12;
+        margin: 16px auto 16px;
         letter-spacing: -0.02em;
+        max-width: 820px;
       }
-      .hero p {
+      .hero .lead {
         color: var(--muted);
-        font-size: 18px;
-        max-width: 640px;
+        font-size: clamp(16px, 2.2vw, 19px);
+        max-width: 720px;
         margin: 0 auto;
       }
       .cta {
@@ -117,72 +228,352 @@
         flex-wrap: wrap;
         gap: 12px;
         justify-content: center;
-        margin-top: 28px;
-      }
-      .btn {
-        display: inline-block;
-        padding: 12px 22px;
-        border-radius: 10px;
-        text-decoration: none;
-        font-weight: 600;
-      }
-      .btn.primary {
-        background: var(--accent);
-        color: #06231d;
-      }
-      .btn.secondary {
-        border: 1px solid var(--border);
-        color: var(--text);
-        background: var(--surface);
+        margin-top: 30px;
       }
       .meta {
         margin-top: 14px;
         color: var(--muted);
         font-size: 13px;
       }
+      .principles {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 30px;
+      }
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 14px;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        background: var(--surface);
+        font-size: 14px;
+      }
+      .chip svg {
+        width: 16px;
+        height: 16px;
+        color: var(--accent);
+      }
+      .hero-shot {
+        margin: 48px auto 0;
+        max-width: 980px;
+        border-radius: 14px;
+        border: 1px solid var(--border);
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        background: var(--surface);
+      }
+
+      /* Stats */
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+        margin: 8px 0 0;
+      }
+      .stat {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 18px;
+        text-align: center;
+      }
+      .stat b {
+        display: block;
+        font-size: 30px;
+        line-height: 1.1;
+        color: var(--brand);
+      }
+      .stat span {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      @media (max-width: 720px) {
+        .stats {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      /* Sections */
       section {
-        padding: 32px 0;
+        padding: 72px 0;
+        scroll-margin-top: 60px;
+      }
+      section.alt {
+        background: var(--bg-alt);
+      }
+      .section-head {
+        max-width: 720px;
+        margin-bottom: 36px;
+      }
+      .section-head.center {
+        text-align: center;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .kicker {
+        color: var(--accent);
+        font-weight: 700;
+        font-size: 13px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
       }
       h2 {
-        font-size: 24px;
-        margin: 0 0 16px;
+        font-size: clamp(26px, 4vw, 36px);
+        line-height: 1.2;
+        margin: 8px 0 12px;
+        letter-spacing: -0.01em;
       }
+      .section-head p {
+        color: var(--muted);
+        margin: 0;
+        font-size: 17px;
+      }
+      h3 {
+        font-size: 18px;
+        margin: 0 0 8px;
+      }
+
       .grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-        gap: 14px;
+        gap: 16px;
+      }
+      .grid.c3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .grid.c2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      @media (max-width: 900px) {
+        .grid.c3 {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 640px) {
+        .grid.c3,
+        .grid.c2 {
+          grid-template-columns: 1fr;
+        }
       }
       .card {
         background: var(--surface);
         border: 1px solid var(--border);
-        border-radius: 12px;
-        padding: 18px 20px;
-      }
-      .card h3 {
-        margin: 0 0 6px;
-        font-size: 16px;
+        border-radius: 14px;
+        padding: 22px 22px 20px;
       }
       .card p {
         margin: 0;
         color: var(--muted);
-        font-size: 14px;
+        font-size: 15px;
+      }
+      .icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        display: grid;
+        place-items: center;
+        background: var(--accent-soft);
+        color: var(--accent);
+        margin-bottom: 14px;
+      }
+      .icon svg {
+        width: 22px;
+        height: 22px;
+      }
+      .card ul {
+        margin: 12px 0 0;
+        padding-left: 18px;
+        color: var(--muted);
+        font-size: 15px;
+      }
+      .card li {
+        margin-bottom: 6px;
       }
       .tag {
         display: inline-block;
-        margin-left: 6px;
-        padding: 0 8px;
+        margin-left: 8px;
+        padding: 1px 9px;
         border-radius: 999px;
-        background: var(--accent-soft);
-        color: var(--accent);
+        background: var(--warn-soft);
+        color: var(--warn);
         font-size: 12px;
         font-weight: 600;
         vertical-align: middle;
       }
-      ol {
-        padding-left: 20px;
+      .tag.ok {
+        background: var(--accent-soft);
+        color: var(--accent);
       }
-      ol li {
+      .pain {
+        border-left: 3px solid var(--accent-strong);
+      }
+
+      /* Steps */
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 12px;
+        counter-reset: step;
+      }
+      .step {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 18px;
+        position: relative;
+      }
+      .step::before {
+        counter-increment: step;
+        content: counter(step);
+        display: grid;
+        place-items: center;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: var(--brand);
+        color: var(--bg);
+        font-weight: 700;
+        font-size: 14px;
         margin-bottom: 10px;
+      }
+      .step .who {
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--accent);
+      }
+      .step .who.human {
+        color: var(--warn);
+      }
+      .step p {
+        margin: 6px 0 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      @media (max-width: 960px) {
+        .steps {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* Feature rows */
+      .feature {
+        display: grid;
+        grid-template-columns: 1fr 1.25fr;
+        gap: 40px;
+        align-items: center;
+        margin-bottom: 64px;
+      }
+      .feature:last-child {
+        margin-bottom: 0;
+      }
+      .feature.flip .text {
+        order: 2;
+      }
+      .feature .text p {
+        color: var(--muted);
+        margin: 0 0 12px;
+      }
+      .feature ul {
+        margin: 0;
+        padding-left: 18px;
+        color: var(--muted);
+      }
+      .feature li {
+        margin-bottom: 6px;
+      }
+      .shot {
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        background: var(--surface);
+      }
+      .mock {
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        box-shadow: var(--shadow);
+        padding: 18px;
+        font-size: 14px;
+      }
+      .mock .row {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .mock .row:last-child {
+        border-bottom: 0;
+      }
+      .avatar {
+        flex: none;
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+        display: grid;
+        place-items: center;
+        font-size: 13px;
+        font-weight: 700;
+        color: #fff;
+      }
+      .mock .name {
+        font-weight: 600;
+      }
+      .mock .msg {
+        color: var(--muted);
+      }
+      @media (max-width: 860px) {
+        .feature,
+        .feature.flip {
+          grid-template-columns: 1fr;
+          gap: 20px;
+        }
+        .feature.flip .text {
+          order: 0;
+        }
+      }
+
+      /* Roadmap */
+      .roadmap {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+      .phase h3 {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--accent-strong);
+      }
+      .dot.doing {
+        background: #f2b25c;
+      }
+      .dot.next {
+        background: var(--border);
+        border: 2px solid var(--muted);
+      }
+      @media (max-width: 860px) {
+        .roadmap {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* Install */
+      ol.install {
+        padding-left: 20px;
+        margin: 0;
+      }
+      ol.install li {
+        margin-bottom: 14px;
       }
       code,
       pre {
@@ -193,6 +584,7 @@
         background: var(--code-bg);
         padding: 1px 6px;
         border-radius: 5px;
+        word-break: break-all;
       }
       pre {
         background: var(--code-bg);
@@ -201,123 +593,655 @@
         overflow-x: auto;
         margin: 8px 0 0;
       }
-      .note {
-        color: var(--muted);
+      .specs {
+        width: 100%;
+        border-collapse: collapse;
         font-size: 14px;
       }
+      .specs td {
+        padding: 9px 0;
+        border-bottom: 1px solid var(--border);
+        vertical-align: top;
+      }
+      .specs td:first-child {
+        color: var(--muted);
+        width: 38%;
+        padding-right: 12px;
+      }
+
+      /* FAQ */
+      details {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 14px 18px;
+        margin-bottom: 10px;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 600;
+      }
+      details p {
+        color: var(--muted);
+        margin: 10px 0 2px;
+        font-size: 15px;
+      }
+
+      /* CTA band */
+      .band {
+        text-align: center;
+        background: var(--brand);
+        color: #fff;
+        border-radius: 18px;
+        padding: 48px 20px;
+      }
+      @media (prefers-color-scheme: dark) {
+        .band {
+          background: #222452;
+        }
+      }
+      .band p {
+        color: rgb(255 255 255 / 75%);
+        margin: 0 auto 24px;
+        max-width: 560px;
+      }
+      .band h2 {
+        color: #fff;
+      }
+
       footer {
         border-top: 1px solid var(--border);
-        padding: 24px 0 40px;
+        padding: 28px 0 44px;
         color: var(--muted);
         font-size: 13px;
       }
-      footer a,
-      .note a {
-        color: inherit;
+      footer .wrap {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px 24px;
+        justify-content: space-between;
       }
-      [data-lang='en'] .zh,
-      [data-lang='zh'] .en {
-        display: none;
+      footer a {
+        text-decoration: none;
+      }
+      footer a:hover {
+        text-decoration: underline;
       }
     </style>
   </head>
   <body data-lang="zh">
-    <div class="wrap">
-      <header class="top">
-        <div class="brand"><img src="icon.svg" alt="" />HakoBot</div>
-        <div class="lang" role="group" aria-label="Language">
-          <button type="button" data-set-lang="zh" aria-pressed="true">中文</button>
-          <button type="button" data-set-lang="en" aria-pressed="false">English</button>
-        </div>
-      </header>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-store" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9" /><path d="M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z" /><path d="M5 13v7h14v-7" /></symbol>
+        <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18" /><path d="M7 15l4-4 3 3 5-6" /></symbol>
+        <symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 12 22l-9-9V3h10z" /><circle cx="7.5" cy="7.5" r="1.5" /></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8" /><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9" /></symbol>
+        <symbol id="i-bot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3" /><path d="M12 4v4M9 13h.01M15 13h.01M9 17h6" /></symbol>
+        <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3" /><path d="M3 20a6 6 0 0 1 12 0" /><circle cx="17" cy="9" r="2.5" /><path d="M16 14a5 5 0 0 1 5 5" /></symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></symbol>
+        <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z" /></symbol>
+        <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4" /><path d="m11 12 9-9M17 6l3 3" /></symbol>
+        <symbol id="i-plug" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4" /></symbol>
+        <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></symbol>
+        <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></symbol>
+        <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z" /><path d="m9 12 2 2 4-4" /></symbol>
+        <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" /><path d="M14 3v6h6M8 13h8M8 17h5" /></symbol>
+        <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7" /><path d="M5 10v10h14V10" /></symbol>
+        <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 10l6 6 6-6M4 20h16" /></symbol>
+      </defs>
+    </svg>
 
-      <div class="hero">
-        <img src="icon.svg" alt="HakoBot" />
-        <h1>HakoBot</h1>
-        <p class="zh">面向 Amazon 跨境电商的个人 Windows 桌面工作台：本地运行的代理工具、终端、工作区与机器人，加上店铺、商品、报表和上新业务。</p>
-        <p class="en">A personal Windows desktop workbench for Amazon cross-border sellers: agent tools, terminals, workspaces and bots running on your own computer, plus store, product, report and listing workflows.</p>
+    <header class="nav">
+      <div class="wrap">
+        <a class="brand" href="#top"><img src="icon.svg" alt="" />HakoBot</a>
+        <nav class="nav-links" aria-label="Sections">
+          <a href="#amazon"><span class="zh">运营功能</span><span class="en">Amazon</span></a>
+          <a href="#ai"><span class="zh">AI 能力</span><span class="en">AI</span></a>
+          <a href="#security"><span class="zh">安全</span><span class="en">Security</span></a>
+          <a href="#roadmap"><span class="zh">路线图</span><span class="en">Roadmap</span></a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <div class="nav-right">
+          <div class="lang" role="group" aria-label="Language">
+            <button type="button" data-set-lang="zh" aria-pressed="true">中文</button>
+            <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+          </div>
+          <a class="btn primary sm" href="#download"><span class="zh">下载</span><span class="en">Download</span></a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <div class="hero wrap">
+        <img class="logo" src="icon.svg" alt="HakoBot" />
+        <span class="eyebrow"><span class="zh">为 Amazon 跨境卖家打造</span><span class="en">Built for Amazon cross-border sellers</span></span>
+        <h1>
+          <span class="zh">把亚马逊运营交给 AI 起草，<br />由你来拍板</span>
+          <span class="en">Let AI draft your Amazon operations.<br />You make the call.</span>
+        </h1>
+        <p class="lead zh">
+          HakoBot 是一款 Windows 桌面 AI 工作台。店铺、商品、报表、上新和日常事项集中在一个应用里，AI 助手负责整理数据、起草方案、按规则检查，运营人员审核确认后才生效。
+        </p>
+        <p class="lead en">
+          HakoBot is a Windows desktop AI workbench. Stores, products, reports, listings and daily tasks live in one app: AI assistants organize data, draft plans and check them against the rules, and nothing takes effect until your team approves it.
+        </p>
         <div class="cta">
           <a class="btn primary" href="https://github.com/CaptainTian888/HakoBot-releases/releases/latest/download/hakobot-windows-setup.exe">
+            <svg width="18" height="18"><use href="#i-down" /></svg>
             <span class="zh">下载 Windows 版</span><span class="en">Download for Windows</span>
           </a>
-          <a class="btn secondary" href="https://github.com/CaptainTian888/HakoBot-releases/releases">
-            <span class="zh">所有版本</span><span class="en">All releases</span>
-          </a>
+          <a class="btn secondary" href="#amazon"><span class="zh">看看能做什么</span><span class="en">See what it does</span></a>
         </div>
         <div class="meta">
-          <span class="zh">版本 0.1.0 · Windows 10/11 x64 · 按用户安装，不需要管理员</span>
-          <span class="en">Version 0.1.0 · Windows 10/11 x64 · per-user install, no administrator needed</span>
+          <span class="zh">版本 0.1.0 · Windows 10/11 x64 · 免费 · 无需注册</span>
+          <span class="en">Version 0.1.0 · Windows 10/11 x64 · Free · No sign-up</span>
+        </div>
+        <div class="principles">
+          <span class="chip"><svg><use href="#i-check" /></svg><span class="zh">AI 起草，人来拍板</span><span class="en">AI drafts, people approve</span></span>
+          <span class="chip"><svg><use href="#i-home" /></svg><span class="zh">数据留在你的电脑</span><span class="en">Data stays on your computer</span></span>
+          <span class="chip"><svg><use href="#i-key" /></svg><span class="zh">用你已有的 AI 订阅</span><span class="en">Use the AI plans you already pay for</span></span>
+          <span class="chip"><svg><use href="#i-users" /></svg><span class="zh">多个 Bot 分工协作</span><span class="en">Bots that work as a team</span></span>
+        </div>
+        <div class="hero-shot">
+          <img src="screenshots/bot-templates.png" alt="HakoBot Bot templates" loading="eager" width="1620" height="1170" />
+        </div>
+      </div>
+
+      <div class="wrap">
+        <div class="stats">
+          <div class="stat"><b>4</b><span class="zh">个站点上新规则：美 · 英 · 德 · 日</span><span class="en">marketplaces: US · UK · DE · JP</span></div>
+          <div class="stat"><b>6</b><span class="zh">类 Amazon 报表导入与分析</span><span class="en">Amazon report types</span></div>
+          <div class="stat"><b>5</b><span class="zh">种外部事件可触发 Bot</span><span class="en">event sources that trigger bots</span></div>
+          <div class="stat"><b>0</b><span class="zh">个云端中转，数据不出本机</span><span class="en">cloud relays — data stays local</span></div>
         </div>
       </div>
 
       <section>
-        <h2><span class="zh">能做什么</span><span class="en">What it does</span></h2>
-        <div class="grid">
-          <div class="card">
-            <h3><span class="zh">代理与终端</span><span class="en">Agents and terminals</span></h3>
-            <p class="zh">在聊天界面或命令行里运行 Claude Code、Codex 等代理，多个工作区并行。</p>
-            <p class="en">Run Claude Code, Codex and other agents in a chat UI or the CLI, across parallel workspaces.</p>
+        <div class="wrap">
+          <div class="section-head center">
+            <div class="kicker"><span class="zh">为什么需要 HakoBot</span><span class="en">Why HakoBot</span></div>
+            <h2><span class="zh">运营的时间，不该耗在重复劳动上</span><span class="en">Operators shouldn't spend their day on busywork</span></h2>
+            <p class="zh">报表要一张张导、Listing 要逐站核对、事项散在各种群聊里。HakoBot 把这些交给 AI 先做一遍，你只需要审核和决策。</p>
+            <p class="en">Reports pulled one by one, listings checked marketplace by marketplace, tasks scattered across chats. HakoBot lets AI do the first pass so you only review and decide.</p>
           </div>
-          <div class="card">
-            <h3><span class="zh">机器人与本机触发</span><span class="en">Bots and local triggers</span></h3>
-            <p class="zh">Webhook、GitHub、Linear、Slack、Discord 事件在本机直连触发机器人，不经过云服务。</p>
-            <p class="en">Webhook, GitHub, Linear, Slack and Discord events trigger bots directly on your computer, with no cloud in between.</p>
+          <div class="grid c3">
+            <div class="card pain">
+              <h3><span class="zh">数据分散，难以汇总</span><span class="en">Scattered data</span></h3>
+              <p class="zh">销售、库存、广告、费用分在不同报表里。HakoBot 统一导入、去重和回滚，AI 可以直接回答“上周哪个 SKU 利润下滑了”。</p>
+              <p class="en">Sales, inventory, ads and fees live in separate reports. HakoBot imports them in one place, deduplicated and reversible, so AI can answer "which SKU lost margin last week?"</p>
+            </div>
+            <div class="card pain">
+              <h3><span class="zh">上新规则多，容易出错</span><span class="en">Listings break rules</span></h3>
+              <p class="zh">每个站点对标题、要点、描述的要求都不一样。AI 起草后自动按站点规则体检，问题在上架前就被发现。</p>
+              <p class="en">Every marketplace has different rules for titles, bullets and descriptions. AI drafts the listing and checks it against each site's rules before it goes live.</p>
+            </div>
+            <div class="card pain">
+              <h3><span class="zh">AI 改了什么，说不清</span><span class="en">Unclear AI changes</span></h3>
+              <p class="zh">所有修改都有版本记录，AI 只能提交、不能自己批准；内容一改，原审批自动失效，必须重新确认。</p>
+              <p class="en">Every change is versioned. AI can submit but never approve, and any edit voids the earlier approval so it has to be confirmed again.</p>
+            </div>
           </div>
-          <div class="card">
-            <h3><span class="zh">浏览器、插件与设备</span><span class="en">Browser, plugins, devices</span></h3>
-            <p class="zh">内置浏览器、插件市场、电脑操控和手机模拟器。</p>
-            <p class="en">Built-in browser, plugin marketplace, computer use and phone emulator.</p>
+        </div>
+      </section>
+
+      <section class="alt" id="amazon">
+        <div class="wrap">
+          <div class="section-head">
+            <div class="kicker"><span class="zh">亚马逊运营</span><span class="en">Amazon operations</span></div>
+            <h2><span class="zh">四大运营板块，覆盖日常工作</span><span class="en">Four modules for the daily work</span></h2>
+            <p class="zh">以下业务功能已在 HakoBot 业务版完成并经过测试，正按顺序迁入桌面应用。</p>
+            <p class="en">These modules are built and tested in the HakoBot business edition and are moving into the desktop app in this order.</p>
           </div>
-          <div class="card">
-            <h3><span class="zh">只在本机</span><span class="en">Stays on your computer</span></h3>
-            <p class="zh">应用没有账号，个人资料和令牌只保存在本机，令牌用系统安全存储加密。</p>
-            <p class="en">No app account. Your profile and tokens stay on this computer, with tokens encrypted by the system's secure storage.</p>
-          </div>
-          <div class="card">
-            <h3><span class="zh">Amazon 业务</span><span class="en">Amazon workflows</span><span class="tag"><span class="zh">迁入中</span><span class="en">Coming</span></span></h3>
-            <p class="zh">店铺授权、商品库、报表；商品上新、规则体检、审批与导出；代理起草、人审核。</p>
-            <p class="en">Store authorization, product catalog, reports; listing creation, rule checks, approvals and export. Agents draft, people approve.</p>
-          </div>
-          <div class="card">
-            <h3><span class="zh">中文优先</span><span class="en">Chinese first</span></h3>
-            <p class="zh">默认简体中文，可在设置里切换英文；应用内检查并安装更新。</p>
-            <p class="en">Simplified Chinese by default, switchable to English; checks for and installs updates in the app.</p>
+          <div class="grid c2">
+            <div class="card">
+              <div class="icon"><svg><use href="#i-store" /></svg></div>
+              <h3><span class="zh">店铺与商品</span><span class="en">Stores and products</span><span class="tag"><span class="zh">迁入中</span><span class="en">Migrating</span></span></h3>
+              <p class="zh">一个地方管理所有店铺和商品资料。</p>
+              <p class="en">One place for every store and product.</p>
+              <ul class="zh">
+                <li>店铺授权，按店铺区分查看和编辑权限</li>
+                <li>统一商品库，商品信息有版本记录</li>
+                <li>任何改动都可追溯、可回退</li>
+              </ul>
+              <ul class="en">
+                <li>Store authorization with per-store view and edit rights</li>
+                <li>A single product catalog with version history</li>
+                <li>Every change traceable and reversible</li>
+              </ul>
+            </div>
+            <div class="card">
+              <div class="icon"><svg><use href="#i-chart" /></svg></div>
+              <h3><span class="zh">报表中心</span><span class="en">Reports</span><span class="tag"><span class="zh">迁入中</span><span class="en">Migrating</span></span></h3>
+              <p class="zh">六类 Amazon 报表，导入后 AI 就能用。</p>
+              <p class="en">Six Amazon report types, ready for AI as soon as they're imported.</p>
+              <ul class="zh">
+                <li>导入前可预览，重复导入自动去重</li>
+                <li>导错了一键回滚，导入时过滤个人隐私信息</li>
+                <li>AI 直接查询销售、库存、费用，回答业务问题</li>
+              </ul>
+              <ul class="en">
+                <li>Preview before import; repeats are deduplicated</li>
+                <li>One-click rollback; personal data filtered on import</li>
+                <li>AI queries sales, inventory and fees to answer questions</li>
+              </ul>
+            </div>
+            <div class="card">
+              <div class="icon"><svg><use href="#i-tag" /></svg></div>
+              <h3><span class="zh">商品上新（Listing）</span><span class="en">Listings</span><span class="tag"><span class="zh">迁入中</span><span class="en">Migrating</span></span></h3>
+              <p class="zh">从起草到导出，全程可控。</p>
+              <p class="en">From draft to export, under control.</p>
+              <ul class="zh">
+                <li>覆盖美国、英国、德国、日本四个站点</li>
+                <li>按站点规则体检标题、要点、描述等字段</li>
+                <li>每次修改保存为新版本，可对比历史</li>
+                <li>审批通过后一键导出上架文件</li>
+              </ul>
+              <ul class="en">
+                <li>US, UK, DE and JP marketplaces</li>
+                <li>Rule checks on titles, bullets, descriptions and more</li>
+                <li>Each edit saved as a version you can compare</li>
+                <li>Export the upload file once approved</li>
+              </ul>
+            </div>
+            <div class="card">
+              <div class="icon"><svg><use href="#i-check" /></svg></div>
+              <h3><span class="zh">事项与审批</span><span class="en">Tasks and approvals</span><span class="tag"><span class="zh">迁入中</span><span class="en">Migrating</span></span></h3>
+              <p class="zh">让 AI 干活，但决定权在人。</p>
+              <p class="en">AI does the work; people keep the decision.</p>
+              <ul class="zh">
+                <li>运营事项统一登记、分派、跟踪</li>
+                <li>后台任务与消息通知，重启后任务继续</li>
+                <li>AI 只能提交，不能批准；改动后原审批自动失效</li>
+              </ul>
+              <ul class="en">
+                <li>Log, assign and track operations tasks</li>
+                <li>Background jobs and notifications that survive restarts</li>
+                <li>AI submits but can't approve; edits void old approvals</li>
+              </ul>
+            </div>
           </div>
         </div>
       </section>
 
       <section>
-        <h2><span class="zh">安装</span><span class="en">Install</span></h2>
-        <ol>
-          <li>
-            <span class="zh">下载 <code>hakobot-windows-setup.exe</code>，核对 SHA-256：</span>
-            <span class="en">Download <code>hakobot-windows-setup.exe</code> and check its SHA-256:</span>
-            <pre>certutil -hashfile hakobot-windows-setup.exe SHA256
-9b1c24b8e38d2ca0fcc76effc5538ec0732f12123fe028ebb09f6acdbe7d75a9</pre>
-          </li>
-          <li>
-            <span class="zh">运行安装器。安装包目前未签名，如果 Windows SmartScreen 拦截，点“更多信息”后选“仍要运行”。</span>
-            <span class="en">Run the installer. It is currently unsigned; if Windows SmartScreen blocks it, choose “More info”, then “Run anyway”.</span>
-          </li>
-          <li>
-            <span class="zh">从开始菜单打开 HakoBot。命令行可用 <code>hakobot</code>。</span>
-            <span class="en">Open HakoBot from the Start menu. The command line tool is <code>hakobot</code>.</span>
-          </li>
-        </ol>
-        <p class="note zh">安装在 <code>%LOCALAPPDATA%\Programs\hakobot</code>，数据在 <code>%APPDATA%\HakoBot</code>；卸载只删除这两处。</p>
-        <p class="note en">Installs to <code>%LOCALAPPDATA%\Programs\hakobot</code> with data in <code>%APPDATA%\HakoBot</code>; uninstalling removes only those.</p>
+        <div class="wrap">
+          <div class="section-head center">
+            <div class="kicker"><span class="zh">工作方式</span><span class="en">How it works</span></div>
+            <h2><span class="zh">一次上新，Bot 和人各司其职</span><span class="en">One listing, bots and people each doing their part</span></h2>
+            <p class="zh">以新品上架为例，看 HakoBot 如何把一件事拆给多个 Bot，再交回给你。</p>
+            <p class="en">Take a new product launch: HakoBot splits the work across bots, then hands it back to you.</p>
+          </div>
+          <div class="steps">
+            <div class="step">
+              <div class="who human"><span class="zh">你</span><span class="en">You</span></div>
+              <h3><span class="zh">提出目标</span><span class="en">Set the goal</span></h3>
+              <p class="zh">在 Bot 群组里说：“给这款新品出一版美国站 Listing。”</p>
+              <p class="en">In a bot group: "Draft a US listing for this new product."</p>
+            </div>
+            <div class="step">
+              <div class="who">Bot</div>
+              <h3><span class="zh">调研与起草</span><span class="en">Research and draft</span></h3>
+              <p class="zh">一个 Bot 查竞品和关键词，另一个据此起草标题、要点和描述。</p>
+              <p class="en">One bot studies competitors and keywords; another drafts the title, bullets and description.</p>
+            </div>
+            <div class="step">
+              <div class="who">Bot</div>
+              <h3><span class="zh">规则体检</span><span class="en">Rule check</span></h3>
+              <p class="zh">按美国站规则检查字段长度、禁用词和格式，自动修正后存为新版本。</p>
+              <p class="en">Checks length, banned words and format against US rules, fixes issues and saves a new version.</p>
+            </div>
+            <div class="step">
+              <div class="who">Bot</div>
+              <h3><span class="zh">提交审批</span><span class="en">Submit</span></h3>
+              <p class="zh">汇总成一份方案，附上修改点和体检结果，进入你的待办。</p>
+              <p class="en">Bundles one proposal with the changes and check results into your queue.</p>
+            </div>
+            <div class="step">
+              <div class="who human"><span class="zh">你</span><span class="en">You</span></div>
+              <h3><span class="zh">审核与导出</span><span class="en">Approve and export</span></h3>
+              <p class="zh">对比版本、确认无误后批准，一键导出上架文件。</p>
+              <p class="en">Compare versions, approve, and export the upload file in one click.</p>
+            </div>
+          </div>
+        </div>
       </section>
 
-      <footer>
-        <span class="zh">HakoBot 按 MIT 许可发布，安装包内附第三方许可清单，可在应用“关于”页查看。</span>
-        <span class="en">HakoBot is released under the MIT License; the installer ships third-party notices, viewable on the app's About page.</span>
-      </footer>
-    </div>
+      <section class="alt" id="ai">
+        <div class="wrap">
+          <div class="section-head">
+            <div class="kicker"><span class="zh">AI 能力</span><span class="en">AI capabilities</span></div>
+            <h2><span class="zh">不止一个聊天框，而是一支 AI 团队</span><span class="en">Not a chat box — an AI team</span></h2>
+            <p class="zh">以下功能在当前版本中已经可用。</p>
+            <p class="en">Everything below is available in the current version.</p>
+          </div>
+
+          <div class="feature">
+            <div class="text">
+              <div class="icon"><svg><use href="#i-bot" /></svg></div>
+              <h3><span class="zh">Bot：有分工、有记录的 AI 助手</span><span class="en">Bots: AI assistants with roles and records</span></h3>
+              <p class="zh">为不同岗位创建不同的 Bot，各自有名称、头像、职责和权限。可以从模板开始，也可以从空白创建。</p>
+              <p class="en">Create bots for different roles, each with its own name, avatar, duties and permissions. Start from a template or a blank bot.</p>
+              <ul class="zh">
+                <li>每个 Bot 有独立的对话和工作记录，过程可回看</li>
+                <li>模板会说明 Bot 首先做什么、包含哪些技能和触发条件</li>
+                <li>在你允许之前，Bot 不会对外发布任何内容</li>
+              </ul>
+              <ul class="en">
+                <li>Each bot keeps its own chats and work history</li>
+                <li>Templates show what the bot does first, its skills and triggers</li>
+                <li>Bots publish nothing outside until you allow it</li>
+              </ul>
+            </div>
+            <div class="shot"><img src="screenshots/bot-templates.png" alt="Bot templates" loading="lazy" width="1620" height="1170" /></div>
+          </div>
+
+          <div class="feature flip">
+            <div class="text">
+              <div class="icon"><svg><use href="#i-users" /></svg></div>
+              <h3><span class="zh">多 Bot 群组：一个目标，分工完成</span><span class="en">Bot groups: one goal, shared work</span></h3>
+              <p class="zh">把几个 Bot 拉进同一个群组，给它们一个目标。它们会自行分工，最后汇总成一份答复交给你。</p>
+              <p class="en">Put several bots in one group and give them one goal. They split the work and come back with a single answer.</p>
+              <ul class="zh">
+                <li>适合调研、起草、检查这类需要多个角色配合的任务</li>
+                <li>群组共享同一个对话空间，过程透明</li>
+              </ul>
+              <ul class="en">
+                <li>Great for research, drafting and checking that need several roles</li>
+                <li>The group shares one room, so every step is visible</li>
+              </ul>
+            </div>
+            <div class="mock" aria-label="Bot group example">
+              <div class="kicker" style="font-size: 12px"><span class="zh">示例对话</span><span class="en">Example conversation</span></div>
+              <div class="row">
+                <div class="avatar" style="background: #c2410c"><span class="zh">你</span><span class="en">Y</span></div>
+                <div><div class="name"><span class="zh">你</span><span class="en">You</span></div><div class="msg"><span class="zh">给这款桌面支架出一版美国站 Listing。</span><span class="en">Draft a US listing for this desk stand.</span></div></div>
+              </div>
+              <div class="row">
+                <div class="avatar" style="background: #0f766e">R</div>
+                <div><div class="name"><span class="zh">竞品调研 Bot</span><span class="en">Research bot</span></div><div class="msg"><span class="zh">整理了 8 个同类竞品的卖点和高频关键词。</span><span class="en">Collected selling points and top keywords from 8 competitors.</span></div></div>
+              </div>
+              <div class="row">
+                <div class="avatar" style="background: #4338ca">W</div>
+                <div><div class="name"><span class="zh">文案 Bot</span><span class="en">Copy bot</span></div><div class="msg"><span class="zh">已起草标题、5 条要点和描述，共 2 个版本。</span><span class="en">Drafted a title, 5 bullets and a description in 2 versions.</span></div></div>
+              </div>
+              <div class="row">
+                <div class="avatar" style="background: #b45309">C</div>
+                <div><div class="name"><span class="zh">规则检查 Bot</span><span class="en">Checker bot</span></div><div class="msg"><span class="zh">标题超长 12 字符、1 个禁用词，已修正并提交审批。</span><span class="en">Title 12 chars too long, 1 banned word — fixed and submitted for approval.</span></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="feature">
+            <div class="text">
+              <div class="icon"><svg><use href="#i-clock" /></svg></div>
+              <h3><span class="zh">自动化：定时运行，不用每次吩咐</span><span class="en">Automations: on a schedule, no reminders needed</span></h3>
+              <p class="zh">把重复性的检查交给定时任务，每天或每周自动运行，结果发到 Bot 的聊天里。</p>
+              <p class="en">Hand repetitive checks to scheduled runs, daily or weekly, with results posted to the bot's chat.</p>
+              <ul class="zh">
+                <li>从模板开始，或自己写提示词和运行频率</li>
+                <li>每次运行都有记录，需要审核的结果进入待办</li>
+                <li>适合日报汇总、库存预警、上新进度跟踪</li>
+              </ul>
+              <ul class="en">
+                <li>Start from a template or write your own prompt and schedule</li>
+                <li>Every run is recorded; results needing review go to your queue</li>
+                <li>Good for daily summaries, stock alerts and launch tracking</li>
+              </ul>
+            </div>
+            <div class="shot"><img src="screenshots/automations.png" alt="Automations" loading="lazy" width="2088" height="1250" /></div>
+          </div>
+
+          <div class="feature flip">
+            <div class="text">
+              <div class="icon"><svg><use href="#i-bolt" /></svg></div>
+              <h3><span class="zh">本机事件触发：消息一来，Bot 就开工</span><span class="en">Local triggers: a message arrives, a bot starts</span></h3>
+              <p class="zh">Webhook、GitHub、Linear、Slack、Discord 的新事件可以直接触发对应的 Bot，全部在你的电脑上接收，不经过第三方云服务。</p>
+              <p class="en">New events from Webhooks, GitHub, Linear, Slack and Discord can trigger the right bot, received directly on your computer with no third-party cloud in between.</p>
+              <ul class="zh">
+                <li>Webhook 只监听本机，强制签名校验，限制大小、频率并防重放</li>
+                <li>令牌用 Windows 安全存储加密保存，不写入日志</li>
+                <li>收到的内容只当作资料，不会被当成指令执行</li>
+              </ul>
+              <ul class="en">
+                <li>Webhooks listen on this computer only, with signatures, size and rate limits, and replay protection</li>
+                <li>Tokens encrypted with Windows secure storage, never logged</li>
+                <li>Incoming content is treated as data, never as instructions</li>
+              </ul>
+            </div>
+            <div class="shot"><img src="screenshots/local-triggers.png" alt="Local triggers" loading="lazy" width="1680" height="1250" /></div>
+          </div>
+
+          <div class="grid c3">
+            <div class="card">
+              <div class="icon"><svg><use href="#i-key" /></svg></div>
+              <h3><span class="zh">订阅 CLI 接入</span><span class="en">Bring your AI subscription</span></h3>
+              <p class="zh">直接接入 Claude Code、Codex 等官方命令行工具，用团队已有的 Claude 或 ChatGPT 订阅，不需要另外购买接口额度。支持多账号切换，并可查看各账号用量。</p>
+              <p class="en">Plug in official CLIs like Claude Code and Codex and use the Claude or ChatGPT plans you already have, with no separate API budget. Switch accounts and see each one's usage.</p>
+            </div>
+            <div class="card">
+              <div class="icon"><svg><use href="#i-plug" /></svg></div>
+              <h3><span class="zh">MCP 与技能扩展</span><span class="en">MCP and skills</span></h3>
+              <p class="zh">接入 MCP 服务器和技能包，扩展 Bot 能调用的数据和操作。可以给每个 Bot 单独指定能用哪些工具，权限按需开放。</p>
+              <p class="en">Connect MCP servers and skill packs to extend what bots can read and do, and choose per bot which tools it may use.</p>
+            </div>
+            <div class="card">
+              <div class="icon"><svg><use href="#i-globe" /></svg></div>
+              <h3><span class="zh">浏览器与设备操控</span><span class="en">Browser and devices</span></h3>
+              <p class="zh">内置浏览器让 Bot 打开后台页面、查看前台展示；电脑操控和手机模拟器可用于检查移动端页面和完成桌面操作。</p>
+              <p class="en">A built-in browser lets bots open back-office pages and check storefronts; computer use and a phone emulator cover desktop tasks and mobile pages.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="security">
+        <div class="wrap">
+          <div class="section-head center">
+            <div class="kicker"><span class="zh">安全与隐私</span><span class="en">Security and privacy</span></div>
+            <h2><span class="zh">你的店铺数据，只留在你的电脑上</span><span class="en">Your store data stays on your computer</span></h2>
+            <p class="zh">HakoBot 不设账号、不建云端数据库，也不把你的数据交给第三方中转。</p>
+            <p class="en">HakoBot has no accounts, no cloud database and no third-party relay for your data.</p>
+          </div>
+          <div class="grid c2">
+            <div class="card">
+              <div class="icon"><svg><use href="#i-home" /></svg></div>
+              <h3><span class="zh">本机存储，无需注册</span><span class="en">Local storage, no sign-up</span></h3>
+              <p class="zh">业务数据、个人资料和对话记录都保存在本机，应用本身无需注册登录。</p>
+              <p class="en">Business data, your profile and chats are stored locally. The app needs no account.</p>
+            </div>
+            <div class="card">
+              <div class="icon"><svg><use href="#i-lock" /></svg></div>
+              <h3><span class="zh">令牌加密保存</span><span class="en">Encrypted tokens</span></h3>
+              <p class="zh">第三方平台的令牌和收到的外部消息正文，都用 Windows 系统安全存储（DPAPI）加密，不写入日志。</p>
+              <p class="en">Third-party tokens and incoming message bodies are encrypted with Windows secure storage (DPAPI) and never logged.</p>
+            </div>
+            <div class="card">
+              <div class="icon"><svg><use href="#i-shield" /></svg></div>
+              <h3><span class="zh">AI 权限可控</span><span class="en">Controlled AI permissions</span></h3>
+              <p class="zh">Bot 能用哪些工具、能否对外操作，都由规则和权限决定。外部消息只作为参考资料，不会被当成指令。</p>
+              <p class="en">Rules and permissions decide which tools a bot can use and whether it can act outside. External messages are reference data, not instructions.</p>
+            </div>
+            <div class="card">
+              <div class="icon"><svg><use href="#i-file" /></svg></div>
+              <h3><span class="zh">全程可审计</span><span class="en">Fully auditable</span></h3>
+              <p class="zh">关键业务操作与审计记录在同一事务中写入，支持备份恢复；所有内容修改都保留版本。</p>
+              <p class="en">Key business writes and their audit records are committed together, with backup and restore, and every content edit is versioned.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="alt" id="roadmap">
+        <div class="wrap">
+          <div class="section-head">
+            <div class="kicker"><span class="zh">路线图</span><span class="en">Roadmap</span></div>
+            <h2><span class="zh">现在到哪了</span><span class="en">Where we are</span></h2>
+          </div>
+          <div class="roadmap">
+            <div class="card phase">
+              <h3><span class="dot"></span><span class="zh">已完成</span><span class="en">Done</span></h3>
+              <ul class="zh">
+                <li>桌面应用与中文界面</li>
+                <li>Bot、多 Bot 群组、自动化</li>
+                <li>本机事件触发与安全加固</li>
+                <li>订阅 CLI 接入、MCP 与技能</li>
+                <li>Windows 0.1.0 安装包</li>
+              </ul>
+              <ul class="en">
+                <li>Desktop app with Chinese UI</li>
+                <li>Bots, bot groups, automations</li>
+                <li>Local triggers and security hardening</li>
+                <li>Subscription CLIs, MCP and skills</li>
+                <li>Windows 0.1.0 installer</li>
+              </ul>
+            </div>
+            <div class="card phase">
+              <h3><span class="dot doing"></span><span class="zh">进行中</span><span class="en">In progress</span></h3>
+              <ul class="zh">
+                <li>店铺与商品迁入桌面版</li>
+                <li>六类报表导入与 AI 查询工具</li>
+                <li>安装、升级与卸载实测</li>
+              </ul>
+              <ul class="en">
+                <li>Stores and products in the desktop app</li>
+                <li>Six report types and AI query tools</li>
+                <li>Install, upgrade and uninstall testing</li>
+              </ul>
+            </div>
+            <div class="card phase">
+              <h3><span class="dot next"></span><span class="zh">下一步</span><span class="en">Next</span></h3>
+              <ul class="zh">
+                <li>商品上新：体检、版本、审批、导出</li>
+                <li>事项与审批流程</li>
+                <li>常用运营 Bot 与自动化模板</li>
+                <li>远程主机部署</li>
+              </ul>
+              <ul class="en">
+                <li>Listings: checks, versions, approval, export</li>
+                <li>Tasks and approval flow</li>
+                <li>Ready-made operations bots and automations</li>
+                <li>Remote host deployment</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="download">
+        <div class="wrap">
+          <div class="section-head">
+            <div class="kicker"><span class="zh">下载与安装</span><span class="en">Download and install</span></div>
+            <h2><span class="zh">三步装好，几分钟上手</span><span class="en">Three steps to get started</span></h2>
+          </div>
+          <div class="grid c2">
+            <div class="card">
+              <ol class="install">
+                <li>
+                  <b><span class="zh">下载安装包</span><span class="en">Download the installer</span></b><br />
+                  <a href="https://github.com/CaptainTian888/HakoBot-releases/releases/latest/download/hakobot-windows-setup.exe">hakobot-windows-setup.exe</a>
+                  <span class="zh">，可用下面的 SHA-256 核对：</span><span class="en">, and verify it with this SHA-256:</span>
+                  <pre>certutil -hashfile hakobot-windows-setup.exe SHA256
+9b1c24b8e38d2ca0fcc76effc5538ec0732f12123fe028ebb09f6acdbe7d75a9</pre>
+                </li>
+                <li>
+                  <b><span class="zh">运行安装器</span><span class="en">Run the installer</span></b><br />
+                  <span class="zh">安装包目前未签名。如果 Windows SmartScreen 拦截，点“更多信息”，再选“仍要运行”。</span>
+                  <span class="en">The installer is not signed yet. If Windows SmartScreen blocks it, choose “More info”, then “Run anyway”.</span>
+                </li>
+                <li>
+                  <b><span class="zh">打开并连接 AI</span><span class="en">Open and connect AI</span></b><br />
+                  <span class="zh">从开始菜单打开 HakoBot，按入门清单登录 Claude Code 或 Codex，就可以创建第一个 Bot。</span>
+                  <span class="en">Open HakoBot from the Start menu, sign in to Claude Code or Codex from the getting-started checklist, and create your first bot.</span>
+                </li>
+              </ol>
+            </div>
+            <div class="card">
+              <h3><span class="zh">系统与安装信息</span><span class="en">System and install details</span></h3>
+              <table class="specs">
+                <tr><td><span class="zh">系统</span><span class="en">System</span></td><td>Windows 10 / 11 x64</td></tr>
+                <tr><td><span class="zh">安装方式</span><span class="en">Install type</span></td><td><span class="zh">按用户安装，不需要管理员</span><span class="en">Per-user, no administrator needed</span></td></tr>
+                <tr><td><span class="zh">安装位置</span><span class="en">Install folder</span></td><td><code>%LOCALAPPDATA%\Programs\hakobot</code></td></tr>
+                <tr><td><span class="zh">数据位置</span><span class="en">Data folder</span></td><td><code>%APPDATA%\HakoBot</code></td></tr>
+                <tr><td><span class="zh">命令行</span><span class="en">Command</span></td><td><code>hakobot</code></td></tr>
+                <tr><td><span class="zh">更新</span><span class="en">Updates</span></td><td><span class="zh">应用内检查并安装</span><span class="en">Checked and installed in the app</span></td></tr>
+                <tr><td><span class="zh">卸载</span><span class="en">Uninstall</span></td><td><span class="zh">只删除 HakoBot 自己的文件夹</span><span class="en">Removes only HakoBot's own folders</span></td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="alt" id="faq">
+        <div class="wrap">
+          <div class="section-head">
+            <div class="kicker">FAQ</div>
+            <h2><span class="zh">常见问题</span><span class="en">Questions</span></h2>
+          </div>
+          <details>
+            <summary><span class="zh">HakoBot 收费吗？</span><span class="en">Does HakoBot cost anything?</span></summary>
+            <p class="zh">HakoBot 本身免费。AI 能力使用你自己的 Claude 或 ChatGPT 订阅，费用按各平台的订阅计。</p>
+            <p class="en">HakoBot itself is free. AI runs on your own Claude or ChatGPT plan, billed by those providers.</p>
+          </details>
+          <details>
+            <summary><span class="zh">需要注册账号吗？数据存在哪里？</span><span class="en">Do I need an account? Where is my data?</span></summary>
+            <p class="zh">不需要注册。所有数据都保存在你的电脑上，HakoBot 没有云端数据库。</p>
+            <p class="en">No account needed. Everything is stored on your computer; HakoBot has no cloud database.</p>
+          </details>
+          <details>
+            <summary><span class="zh">AI 会不会擅自修改我的 Listing？</span><span class="en">Can AI change my listings on its own?</span></summary>
+            <p class="zh">不会。AI 只能起草和提交，批准必须由人完成；内容一旦改动，原审批自动失效，需要重新确认。</p>
+            <p class="en">No. AI can only draft and submit; approval is always a person's call, and any edit voids the earlier approval.</p>
+          </details>
+          <details>
+            <summary><span class="zh">支持哪些亚马逊站点？</span><span class="en">Which Amazon marketplaces are supported?</span></summary>
+            <p class="zh">上新规则目前覆盖美国、英国、德国和日本站点，后续会按需求扩展。</p>
+            <p class="en">Listing rules currently cover the US, UK, Germany and Japan, with more to follow.</p>
+          </details>
+          <details>
+            <summary><span class="zh">为什么安装时 Windows 提示有风险？</span><span class="en">Why does Windows warn me when installing?</span></summary>
+            <p class="zh">安装包暂未做代码签名，Windows 会对未签名程序显示提醒。可以用本页的 SHA-256 核对文件完整性，确认无误后选择“仍要运行”。</p>
+            <p class="en">The installer isn't code-signed yet, so Windows shows a warning. Check the SHA-256 on this page, then choose “Run anyway”.</p>
+          </details>
+          <details>
+            <summary><span class="zh">支持 Mac 吗？</span><span class="en">Is there a Mac version?</span></summary>
+            <p class="zh">目前只提供 Windows 版本。</p>
+            <p class="en">Only Windows is available for now.</p>
+          </details>
+        </div>
+      </section>
+
+      <section>
+        <div class="wrap">
+          <div class="band">
+            <h2><span class="zh">让 AI 先干，你来拍板</span><span class="en">Let AI go first. You decide.</span></h2>
+            <p class="zh">免费下载 HakoBot，把重复的运营工作交给 AI 团队。</p>
+            <p class="en">Download HakoBot for free and hand the repetitive work to your AI team.</p>
+            <a class="btn primary" href="https://github.com/CaptainTian888/HakoBot-releases/releases/latest/download/hakobot-windows-setup.exe">
+              <svg width="18" height="18"><use href="#i-down" /></svg>
+              <span class="zh">下载 Windows 版</span><span class="en">Download for Windows</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <span>© 2026 HakoBot · <span class="zh">按 MIT 许可发布</span><span class="en">MIT License</span></span>
+        <span>
+          <a href="https://github.com/CaptainTian888/HakoBot-releases/releases"><span class="zh">所有版本</span><span class="en">All releases</span></a>
+          ·
+          <a href="#faq"><span class="zh">常见问题</span><span class="en">FAQ</span></a>
+        </span>
+      </div>
+    </footer>
+
     <script>
       const buttons = document.querySelectorAll('[data-set-lang]')
       function setLang(lang) {
         document.body.dataset.lang = lang
         document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en'
+        document.title = lang === 'zh' ? 'HakoBot · 亚马逊运营 AI 工作台' : 'HakoBot · AI workbench for Amazon sellers'
         buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.setLang === lang)))
         try {
           localStorage.setItem('hakobot-lang', lang)
