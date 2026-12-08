@@ -71,7 +71,12 @@
       }
       img {
         max-width: 100%;
+        height: auto;
         display: block;
+      }
+      .hero-shot img,
+      .shot img {
+        width: 100%;
       }
       .wrap {
         max-width: 1120px;
@@ -733,8 +738,8 @@
           <a class="btn secondary" href="#amazon"><span class="zh">看看能做什么</span><span class="en">See what it does</span></a>
         </div>
         <div class="meta">
-          <span class="zh">版本 0.1.0 · Windows 10/11 x64 · 免费 · 无需注册</span>
-          <span class="en">Version 0.1.0 · Windows 10/11 x64 · Free · No sign-up</span>
+          <span class="zh">版本 0.1.1 · Windows 10/11 x64 · 免费 · 无需注册</span>
+          <span class="en">Version 0.1.1 · Windows 10/11 x64 · Free · No sign-up</span>
         </div>
         <div class="principles">
           <span class="chip"><svg><use href="#i-check" /></svg><span class="zh">AI 起草，人来拍板</span><span class="en">AI drafts, people approve</span></span>
@@ -784,7 +789,36 @@
         </div>
       </section>
 
-      <section class="alt" id="amazon">
+      <section class="alt" id="who">
+        <div class="wrap">
+          <div class="section-head center">
+            <div class="kicker"><span class="zh">适合谁用</span><span class="en">Who it's for</span></div>
+            <h2><span class="zh">从独立卖家到运营团队</span><span class="en">From solo sellers to operations teams</span></h2>
+          </div>
+          <div class="grid c3">
+            <div class="card">
+              <div class="icon"><svg><use href="#i-home" /></svg></div>
+              <h3><span class="zh">独立卖家</span><span class="en">Solo sellers</span></h3>
+              <p class="zh">一个人管几个店铺，没精力逐张看报表、逐站改 Listing。让 Bot 先把数据和草稿准备好，你只花时间做决定。</p>
+              <p class="en">Running several stores alone, with no time to read every report or edit every listing. Bots prepare the data and drafts; you spend your time deciding.</p>
+            </div>
+            <div class="card">
+              <div class="icon"><svg><use href="#i-tag" /></svg></div>
+              <h3><span class="zh">运营专员</span><span class="en">Operators</span></h3>
+              <p class="zh">上新、改价、看库存、回复站内事项，每天大量重复工作。把重复的部分做成自动化和 Bot，留出精力做选品和优化。</p>
+              <p class="en">Listings, pricing, stock checks and account issues, day after day. Turn the repetitive parts into automations and bots, and keep your energy for product and optimization work.</p>
+            </div>
+            <div class="card">
+              <div class="icon"><svg><use href="#i-users" /></svg></div>
+              <h3><span class="zh">运营负责人</span><span class="en">Team leads</span></h3>
+              <p class="zh">需要知道 AI 改了什么、谁批准的。版本记录、审批和审计让每一次改动都有据可查，AI 永远不能替人拍板。</p>
+              <p class="en">You need to know what AI changed and who approved it. Versions, approvals and audit records make every change traceable, and AI never signs off on its own.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="amazon">
         <div class="wrap">
           <div class="section-head">
             <div class="kicker"><span class="zh">亚马逊运营</span><span class="en">Amazon operations</span></div>
@@ -863,7 +897,7 @@
         </div>
       </section>
 
-      <section>
+      <section class="alt">
         <div class="wrap">
           <div class="section-head center">
             <div class="kicker"><span class="zh">工作方式</span><span class="en">How it works</span></div>
@@ -906,7 +940,7 @@
         </div>
       </section>
 
-      <section class="alt" id="ai">
+      <section id="ai">
         <div class="wrap">
           <div class="section-head">
             <div class="kicker"><span class="zh">AI 能力</span><span class="en">AI capabilities</span></div>
@@ -1034,7 +1068,7 @@
         </div>
       </section>
 
-      <section id="security">
+      <section class="alt" id="security">
         <div class="wrap">
           <div class="section-head center">
             <div class="kicker"><span class="zh">安全与隐私</span><span class="en">Security and privacy</span></div>
@@ -1071,7 +1105,7 @@
         </div>
       </section>
 
-      <section class="alt" id="roadmap">
+      <section id="roadmap">
         <div class="wrap">
           <div class="section-head">
             <div class="kicker"><span class="zh">路线图</span><span class="en">Roadmap</span></div>
@@ -1085,14 +1119,14 @@
                 <li>Bot、多 Bot 群组、自动化</li>
                 <li>本机事件触发与安全加固</li>
                 <li>订阅 CLI 接入、MCP 与技能</li>
-                <li>Windows 0.1.0 安装包</li>
+                <li>Windows 0.1.1 安装包</li>
               </ul>
               <ul class="en">
                 <li>Desktop app with Chinese UI</li>
                 <li>Bots, bot groups, automations</li>
                 <li>Local triggers and security hardening</li>
                 <li>Subscription CLIs, MCP and skills</li>
-                <li>Windows 0.1.0 installer</li>
+                <li>Windows 0.1.1 installer</li>
               </ul>
             </div>
             <div class="card phase">
@@ -1127,7 +1161,7 @@
         </div>
       </section>
 
-      <section id="download">
+      <section class="alt" id="download">
         <div class="wrap">
           <div class="section-head">
             <div class="kicker"><span class="zh">下载与安装</span><span class="en">Download and install</span></div>
@@ -1141,7 +1175,7 @@
                   <a href="https://github.com/CaptainTian888/HakoBot-releases/releases/latest/download/hakobot-windows-setup.exe">hakobot-windows-setup.exe</a>
                   <span class="zh">，可用下面的 SHA-256 核对：</span><span class="en">, and verify it with this SHA-256:</span>
                   <pre>certutil -hashfile hakobot-windows-setup.exe SHA256
-9b1c24b8e38d2ca0fcc76effc5538ec0732f12123fe028ebb09f6acdbe7d75a9</pre>
+f6b8ae971bdf7afcfcd04c008d63724abbe8b574e866431eb104e027cbfc4f17</pre>
                 </li>
                 <li>
                   <b><span class="zh">运行安装器</span><span class="en">Run the installer</span></b><br />
@@ -1171,7 +1205,7 @@
         </div>
       </section>
 
-      <section class="alt" id="faq">
+      <section id="faq">
         <div class="wrap">
           <div class="section-head">
             <div class="kicker">FAQ</div>
